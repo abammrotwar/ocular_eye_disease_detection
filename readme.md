@@ -4,9 +4,40 @@
 
 This project implements a deep learning solution for detecting various eye diseases from fundus images. The project includes comprehensive data analysis, preprocessing, and multi-label classification of eye conditions.
 
+## Training and API
+
+The `data` directory should contain one folder per class. Training reuses the
+EfficientNetB0 backbone in `best_model.keras` when available, replaces its
+classification head to match the folders in `data`, and saves the classifier
+and class metadata under `models/`.
+
+For GPU training on Windows, use the installed Ubuntu WSL2 distribution:
+
+```bash
+cd "/mnt/e/Project/Amit Pathak/ocular_eye_disease_detection"
+mkdir -p "$HOME/.venvs"
+python3 -m venv "$HOME/.venvs/ocular_eye_disease_detection"
+ln -s "$HOME/.venvs/ocular_eye_disease_detection" .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python trainer.py --epochs 20 --batch-size 8
+uvicorn app:app --host 127.0.0.1 --port 8000
+```
+
+The Linux requirements install TensorFlow with its CUDA dependencies. Training
+requires TensorFlow to detect a GPU; it stops with an error otherwise. To opt
+into CPU training explicitly, pass `--allow-cpu`.
+
+The API provides `GET /health`, `POST /predict` (multipart field `file`), and
+interactive documentation at `/docs`. Confidence and class probabilities are
+percentages from 0 to 100. Predictions are research output, not a medical
+diagnosis.
+
 ### Key Features
 
-- Multi-label classification of 8 different eye conditions
+- The analysis notebook works with the ODIR multi-label task
+- The API fine-tunes a single-label classifier for the class folders in `data`
 - Comprehensive data preprocessing and analysis
 - Custom data augmentation pipeline
 - Implementation of various deep learning architectures

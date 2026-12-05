@@ -1,0 +1,8 @@
+fastapi>=0.110,<1.0
+python-multipart>=0.0.9,<1.0
+keras==3.6.0
+numpy>=1.26,<2.0
+Pillow>=10.3,<13
+tensorflow[and-cuda]==2.16.2; platform_system == "Linux"
+tensorflow==2.16.2; platform_system == "Windows"
+uvicorn[standard]>=0.29,<1.0

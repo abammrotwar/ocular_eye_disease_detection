@@ -1,4 +1,5 @@
 /.venv
+/models/
 
 /eye_disease_detection_dataset
 
